@@ -18,6 +18,7 @@ spec:
         - name: nginx
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-        ports:
-          - containerPort: 80
-            name: http
+          ports:                  # ✅ Indented under the container (10 spaces)
+            - containerPort: 80
+              name: http
+

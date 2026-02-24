@@ -7,9 +7,11 @@ metadata:
 spec:
   type: {{ .Values.service.type }}
   selector:
-    app: {{ .Release.Name }}-prod
+    app: {{ .Release.Name }}            # ✅ Fixed selector (was "-prod" suffix, mismatched pods)
   ports:
     - name: http
-      port: {{ .Values.service.port }}
-      targetPort: {{ .Values.service.targetPort }}
+      port: {{ .Values.service.port | int }}           # ✅ Cast to int
+      targetPort: {{ .Values.service.targetPort | int }} # ✅ Cast to int
       protocol: TCP
+
+

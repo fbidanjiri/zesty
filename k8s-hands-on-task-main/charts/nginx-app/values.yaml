@@ -7,7 +7,7 @@ image:
 
 service:
   type: ClusterIP
-  port: "eighty"
+  port: 80          # ✅ Was "eighty" (string) — must be an integer
   targetPort: 8080
 
 ingress:

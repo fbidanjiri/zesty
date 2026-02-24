@@ -1,4 +1,5 @@
-apiVersion: networking.k8s.io/v1beta1
+
+apiVersion: networking.k8s.io/v1        # ✅ Was v1beta1 (removed in K8s v1.22)
 kind: Ingress
 metadata:
   name: {{ .Release.Name }}-ingress
@@ -15,6 +16,11 @@ spec:
       http:
         paths:
           - path: /
+            pathType: Prefix            # ✅ Required in networking.k8s.io/v1
             backend:
-              serviceName: {{ .Release.Name }}-service
-              servicePort: {{ .Values.service.port }}
+              service:                  # ✅ New v1 backend structure
+                name: {{ .Release.Name }}-service
+                port:
+                  number: {{ .Values.service.port | int }}  # ✅ Cast to int
+
+
