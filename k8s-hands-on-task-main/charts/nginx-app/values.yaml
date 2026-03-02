@@ -7,8 +7,10 @@ image:
 
 service:
   type: ClusterIP
-  port: "eighty"
-  targetPort: 8080
+  # Service port exposed inside the cluster
+  port: 80
+  # nginx container listens on 80
+  targetPort: 80
 
 ingress:
   enabled: true
@@ -16,4 +18,5 @@ ingress:
   host: nginx.local
   tls:
     enabled: true
+    # Must match cert-manager/certificate.yaml
     secretName: nginx-app-tls

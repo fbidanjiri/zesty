@@ -84,6 +84,7 @@ kubectl get pods -n cert-manager
 Then apply the ClusterIssuer and Certificate manifests:
 
 ```bash
+kubectl apply -f cert-manager/nginx-namespace.yaml
 kubectl apply -f cert-manager/cluster-issuer.yaml
 kubectl apply -f cert-manager/certificate.yaml
 ```

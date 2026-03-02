@@ -4,7 +4,8 @@ metadata:
   name: nginx-cert
   namespace: nginx
 spec:
-  secretName: nginx-tls
+  # This secret is referenced by the nginx-app Ingress (charts/nginx-app/templates/ingress.yaml)
+  secretName: nginx-app-tls
   duration: 2160h
   renewBefore: 360h
   dnsNames:
